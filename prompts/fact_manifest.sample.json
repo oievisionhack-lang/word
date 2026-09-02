@@ -1,0 +1,11 @@
+{
+  "site": {
+    "domain": "example.com",
+    "exclude_domains": ["rentracks.jp"]
+  },
+  "facts": [
+    {"name": "受付再開日", "canonical": ["2026年5月23日"], "forbidden": ["4月23日"]},
+    {"name": "価格レンジ（結論）", "canonical": ["298万〜412万円"], "forbidden": ["289万"]},
+    {"name": "仮タイトル由来の未検証表現（新規記事の例）", "canonical": [], "forbidden": ["最安"]}
+  ]
+}
