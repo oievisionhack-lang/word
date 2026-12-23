@@ -93,7 +93,7 @@ def scene(n,t,act=None):
     dy=None;xx,yy=s.xy
     for c in cars:
         f=s.m['chars'][c]['face'];w=f[2]-f[0];cx=(f[0]+f[2])/2;top=f[1]-w*.75;bot=f[3]+w*.35
-        e=env(c,t);A=w*.0125*e+w*.0014*math.sin(t*5.1+ord(c));lean=w*.004*math.sin(t*1.7+ord(c))+(w*.006*e*math.sin(t*9))
+        e=env(c,t);A=w*.0075*e+w*.0014*math.sin(t*5.1+ord(c));lean=w*.004*math.sin(t*1.7+ord(c))+(w*.0025*e*math.sin(t*6))
         if abs(A)+abs(lean)<.12:continue
         mx=np.clip(1.25-np.abs(xx[0]-cx)/(w*1.0),0,1);mx=mx*mx*(3-2*mx);my=np.clip((bot-yy[:,0])/(bot-top),0,1);my=my*my*(3-2*my);g=np.outer(my,mx)
         if dy is None:dy=np.zeros((H,W),np.float32);dx=np.zeros((H,W),np.float32)
@@ -114,7 +114,7 @@ def scene(n,t,act=None):
 def paste(im,s,k):x0,y0,x1,y1=s.m['patch'][k];im[y0:y1,x0:x1]=s.d[k]
 # ---------- 仕上げ ----------
 _y,_x=np.mgrid[0:H,0:W].astype(np.float32);VIG=(1-.34*np.clip((((_x-W/2)/(W*.62))**2+((_y-H/2)/(H*.72))**2)-.25,0,1.4))[...,None]
-_r=np.random.default_rng(5);GR=[cv2.GaussianBlur(_r.standard_normal((H,W)).astype(np.float32),(0,0),.8)*.020 for _ in range(5)]
+_r=np.random.default_rng(5);GR=[cv2.GaussianBlur(_r.standard_normal((H,W)).astype(np.float32),(0,0),.8)*.012 for _ in range(5)]
 _q=random.Random(3);MOT=[(_q.random(),_q.random(),_q.uniform(1.5,6.5),_q.uniform(.004,.02),_q.uniform(0,6.3),_q.uniform(.05,.22)) for _ in range(34)]
 def camera(im,t,u,z0,z1,cx=.5,cy=.5,px=0,py=0,hand=1.):
     k=ss(0,1,u) if z1!=z0 else 0;z=z0+(z1-z0)*k;hx=hand*(1.6*math.sin(t*.83)+1.0*math.sin(t*1.71+1));hy=hand*(1.2*math.sin(t*.97+2)+.8*math.sin(t*2.13))
@@ -242,10 +242,10 @@ def telops(im,t,sh):
     chip(im,t,st('3o')+2.0,en('3o')+.35,'入札 4社',W*.80,H*.42,76)
     s=T
     if sh=='shops':
-        m=get('shops').m['flags'];X=[(b[0]+b[2])/2 for b in m]
+        m=get('shops').m['flags'];X=[min(W-225,max(225,(b[0]+b[2])/2)) for b in m]
         def val(i,a,b,l,v,big=False):
             al=io(t,a,b,.1,.2)
-            if al>0:blit(im,panel(400,196,28,(12,18,38),.90,OR if big else (150,170,205)),X[i],190,al,pop(t,a));blit(im,txt(l,42,ow=0,fn='zen'),X[i],140,al,pop(t,a));blit(im,txt(v,72,OR if big else(255,255,255),OR2 if big else None,ow=0),X[i],214,al,pop(t,a))
+            if al>0:blit(im,panel(400,186,28,(12,18,38),.90,OR if big else (150,170,205)),X[i],118,al,pop(t,a));blit(im,txt(l,42,ow=0,fn='zen'),X[i],72,al,pop(t,a));blit(im,txt(v,72,OR if big else(255,255,255),OR2 if big else None,ow=0),X[i],144,al,pop(t,a))
         val(3,st('4c')+4.3,st('4d'),'4番目のお店 上限','125.1万円');val(2,st('4e')+2.3,st('4f'),'3番目のお店 上限','142万円');val(3,st('4e')-1,st('4f'),'4番目のお店 上限','125.1万円')
         val(0,st('4k')+2.2,st('4l'),'1番目のお店 上限','156万円',True);val(3,st('4k')+3.6,st('4l'),'4番目のお店 上限','125.1万円')
         al=io(t,en('4k')-3.2,st('4l'),.15,.2)
@@ -369,6 +369,6 @@ if __name__=='__main__':
     elif m=='cuts':[print(round(a,2),round(b-a,2),n,i) for a,b,n,i in CUTS]
     else:
         f0,f1,o=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','17','-threads','1','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',o],stdin=subprocess.PIPE)
+        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','19','-threads','1','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',o],stdin=subprocess.PIPE)
         for f in range(f0,f1):p.stdin.write(frame(f/FPS).tobytes())
         p.stdin.close();p.wait()
