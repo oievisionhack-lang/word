@@ -23,12 +23,17 @@ def bloom(x):
     return cv2.resize(b,(W,H),interpolation=cv2.INTER_LINEAR)
 def ss(a,b,x):
     t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
+def rb(b):
+    # Blenderは枠を単精度で切り捨てるため、実際に描かれた範囲を同じ計算で求める
+    g=lambda v,n:int(np.float32(np.float32(v)*np.float32(n)));x0,y0,x1,y1=b
+    return [g(x0/W,W),H-g(1-y0/H,H),g(x1/W,W),H-g(1-y1/H,H)]
 class Set:
     def __init__(s,n):
-        d=f'{OUT}/{n}';s.n=n;s.m=json.load(open(d+'/meta.json'));lin=rd(d+'/B.exr');s.bl=bloom(lin);s.B=tone(lin+s.bl);s.d={}
+        d=f'{OUT}/{n}';s.n=n;s.m=json.load(open(d+'/meta.json'));s.m['patch']={k:rb(b) for k,b in s.m['patch'].items()};s.m['mask']={k:rb(b) for k,b in s.m.get('mask',{}).items()}
+        if 'P0' in s.m:s.m['P0']=rb(s.m['P0'])
+        lin=rd(d+'/B.exr');s.bl=bloom(lin);s.B=tone(lin+s.bl);s.d={}
         for k,b in s.m['patch'].items():
             x0,y0,x1,y1=b;p=rd(f'{d}/{k}.exr')[...,:3]
-            if p.shape[:2]!=(y1-y0,x1-x0):p=cv2.resize(p,(x1-x0,y1-y0))
             q=tone(p+s.bl[y0:y1,x0:x1])
             if k[0] in 'TFX' and k[1]!='_' or k.startswith('T_'):s.d[k]=q;continue
             dl=q-s.B[y0:y1,x0:x1];a=cv2.GaussianBlur(np.abs(dl).max(2),(0,0),2.5);a=ss(.012,.045,a)
@@ -215,7 +220,7 @@ def seal(s):
 def nametag(im,t,i,nm,ds):
     a=st(i)+.15;b=a+2.7;al=io(t,a,b,.2,.25)
     if al<=0:return
-    dx=-60*(1-ss(0,.3,t-a));c=SC[T[i][2]];blit(im,panel(14,132,6,c,1),92+dx,H*.60,al,anc=(0,.5));blit(im,txt(nm,86,(255,255,255),c,(12,15,30),9),84+dx,H*.60-28,al,anc=(0,.5));blit(im,txt(ds,40,(235,238,244),None,(12,15,30),7,'zen'),84+dx,H*.60+46,al,anc=(0,.5))
+    dx=-60*(1-ss(0,.3,t-a));c=SC[T[i][2]];blit(im,panel(14,132,6,c,1),92+dx,H*.15,al,anc=(0,.5));blit(im,txt(nm,86,(255,255,255),c,(12,15,30),9),84+dx,H*.15-28,al,anc=(0,.5));blit(im,txt(ds,40,(235,238,244),None,(12,15,30),7,'zen'),84+dx,H*.15+46,al,anc=(0,.5))
 def chip(im,t,a,b,s,x,y,size=54,c=OR):
     al=io(t,a,b,.12,.2)
     if al<=0:return
