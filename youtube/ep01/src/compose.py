@@ -304,7 +304,7 @@ def frame(t):
         blit(im,txt('あなたの車が今夜しゃべったら、',66,ow=8),W/2,108,al);blit(im,txt('何と言うと思いますか？',84,OR,OR2,(12,15,30),10),W/2,206,al);blit(im,txt('コメントで教えてください',42,ow=6,fn='zen'),W/2,292,al)
         for x in(520,1400):blit(im,panel(720,405,24,(20,30,56),.62,(120,146,190)),x,565,al)
         blit(im,txt('次回予告',40,(190,204,230),ow=0,fn='zen'),520,565,al*.8);blit(im,txt('おすすめ',40,(190,204,230),ow=0,fn='zen'),1400,565,al*.8)
-        for k,l in enumerate(('声　VOICEVOX:白上虎太郎 ／ VOICEVOX:麒ヶ島宗麟 ／ VOICEVOX:満別花丸 ／ VOICEVOX:九州そら','元記事　asia-cars.co.jp「MOTA車買取の評判は？」','金額は2023年の1台の記録です。同じ金額での売却を約束するものではありません','この動画の映像・音声・音楽はAIを使って制作しています')):blit(im,txt(l,31,(226,230,240),ow=5,fn='zen'),W/2,826+k*50,al)
+        for k,l in enumerate(('声　VOICEVOX:白上虎太郎 ／ VOICEVOX:麒ヶ島宗麟 ／ VOICEVOX:満別花丸 ／ VOICEVOX:九州そら','元になった記録　アジカ（asia-cars.co.jp）','金額は2023年の1台の記録です。同じ金額での売却を約束するものではありません','この動画の映像・音声・音楽はAIを使って制作しています')):blit(im,txt(l,31,(226,230,240),ow=5,fn='zen'),W/2,826+k*50,al)
         im*=float(np.clip((t-a)/.3,0,1));return out(im)
     s=get(n) if n!='drive' else None
     if n=='hook':
