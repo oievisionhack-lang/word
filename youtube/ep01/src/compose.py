@@ -206,13 +206,13 @@ def subtitle(im,t):
                     return
                 u=e
 OR,OR2=(255,206,92),(255,120,32)
-def stampfx(im,t,a,b,big,l1,l2):
+def stampfx(im,t,a,b,big,l1,l2,y=.40):
     al=io(t,a-.25,b,.2,.25)
     if al<=0:return
-    blit(im,panel(1240,330,34,(248,242,226),.97),W/2,H*.40,al)
-    blit(im,txt(l1,70,(30,40,66),None,(248,242,226),0),W/2+130,H*.40-(52 if l2 else 0),al)
-    if l2:blit(im,txt(l2,54,(196,44,28),None,(248,242,226),0),W/2+130,H*.40+58,al)
-    if t>=a:z=1+1.6*max(0,1-(t-a)/.10);blit(im,seal(big),W/2-440,H*.40,min(1,(t-a)/.05)*al,z,-9)
+    blit(im,panel(1240,330,34,(248,242,226),.97),W/2,H*y,al)
+    blit(im,txt(l1,70,(30,40,66),None,(248,242,226),0),W/2+130,H*y-(52 if l2 else 0),al)
+    if l2:blit(im,txt(l2,54,(196,44,28),None,(248,242,226),0),W/2+130,H*y+58,al)
+    if t>=a:z=1+1.6*max(0,1-(t-a)/.10);blit(im,seal(big),W/2-440,H*y,min(1,(t-a)/.05)*al,z,-9)
 @lru_cache(4)
 def seal(s):
     im=Image.new('RGBA',(300,300),(0,0,0,0));d=ImageDraw.Draw(im);R_=(206,34,22,255);d.ellipse((14,14,286,286),outline=R_,width=15);d.ellipse((36,36,264,264),outline=R_,width=4);f=font('dela',92 if len(s)==2 else 66);d.text((150,146),s,font=f,fill=R_,anchor='mm')
@@ -259,7 +259,7 @@ def telops(im,t,sh):
     if al>0:
         k=t-a;q=max(0,1-k/.35)*16;blit(im,txt('156万円',330,(255,246,206),(255,150,36),(40,16,6),20,glow=(255,140,40)),W/2+q*math.sin(t*95),H*.30+q*math.cos(t*81),al,pop(t,a,.35)*(1+.018*k))
     chip(im,t,st('4n')+3.6,en('4n')+.3,'売却額 156万円',W*.77,130,66);chip(im,t,st('4o')+.6,en('4o')+.3,'約160万円で購入 → 156万円で売却',W/2,120,58);chip(im,t,st('4p')+1.0,en('4p')+.2,'車検・保険・ガソリン代は別',W/2,120,58,(150,190,225))
-    stampfx(im,t,en('5b')+.95,st('5c')+.3,'注意','これは2023年の、','1台の記録です')
+    stampfx(im,t,en('5b')+.95,st('5c')+2.4,'注意','2023年の、1台の記録です','金額は車ごとに変わります',.40 if t<st('5c')-.06 else .68)
     chip(im,t,st('5c')+1.0,st('5c')+11.6,'走行 8,500km',W*.80,180);chip(im,t,st('5c')+4.0,st('5c')+11.6,'カーナビ・ドラレコ付き',W*.80,310);chip(im,t,st('5c')+11.8,en('5c')+.3,'車も時期も違えば、結果は変わる',W/2,130,60)
     chip(im,t,st('5d')+.8,en('5d')+.3,'入札 0件のことも',W*.24,190,56,(150,190,225));chip(im,t,st('5d')+4.3,en('5d')+.3,'実車確認後の減額も',W*.24,320,56,(150,190,225));chip(im,t,st('5e')+3.0,en('5e')+.2,'18時過ぎ 上位3社から電話',W/2,120)
     a=en('5i')-4.6;al=io(t,a,st('6a')-.5,.35,.4)
@@ -282,7 +282,7 @@ def build():
     for j,c in enumerate(o):CUTS.append((c[0],o[j+1][0] if j+1<len(o) else TOTAL,c[1],c[3]))
 build()
 # (開始倍率,終了倍率,中心x,中心y)
-CAM={'hook':(1.02,1.16,.5,.45),'wide':(1.12,1.02,.5,.6),'sign':(1.10,1.03,.5,.4),'h_cu':(1.02,1.12,.5,.6),'g_soft':(1.02,1.09,.45,.6),'day_w':(1.03,1.10,.45,.6),'day_c':(1.02,1.08,.5,.5),'ph_res':(1.02,1.16,.45,.5),'ph_time':(1.02,1.14,.4,.4),'climax_w':(1.02,1.10,.5,.55),'h_wow':(1.02,1.10,.5,.55),'m_cu':(1.02,1.10,.55,.35),'b_w':(1.02,1.09,.4,.6),'b_g':(1.02,1.12,.5,.6),'b_h2':(1.02,1.09,.5,.6),'wiper':(1.02,1.10,.6,.35),'shops':(1.012,1.012,.5,.5),'twins':(1.10,1.02,.5,.6),'stretch':(1.02,1.06,.5,.6)}
+CAM={'hook':(1.02,1.16,.5,.45),'wide':(1.12,1.02,.5,.6),'sign':(1.10,1.03,.5,.4),'h_cu':(1.02,1.12,.5,.6),'g_soft':(1.02,1.09,.45,.6),'day_w':(1.03,1.10,.45,.6),'day_c':(1.02,1.08,.5,.5),'ph_res':(1.02,1.16,.45,.5),'ph_time':(1.02,1.14,.4,.4),'climax_w':(1.02,1.10,.5,.55),'h_wow':(1.02,1.10,.5,.55),'m_cu':(1.02,1.10,.55,.35),'b_w':(1.02,1.09,.4,.6),'b_g':(1.02,1.12,.5,.6),'b_h2':(1.02,1.09,.5,.6),'wiper':(1.02,1.10,.6,.35),'shops':(1.05,1.05,.5,1.),'twins':(1.10,1.02,.5,.6),'stretch':(1.02,1.06,.5,.6)}
 def drive(t,a):
     d=OUT+'/drive';fs=sorted(glob.glob(d+'/f*.exr'))
     if not fs:return scene('d_gp',t)
@@ -304,7 +304,7 @@ def frame(t):
         blit(im,txt('あなたの車が今夜しゃべったら、',66,ow=8),W/2,108,al);blit(im,txt('何と言うと思いますか？',84,OR,OR2,(12,15,30),10),W/2,206,al);blit(im,txt('コメントで教えてください',42,ow=6,fn='zen'),W/2,292,al)
         for x in(520,1400):blit(im,panel(720,405,24,(20,30,56),.62,(120,146,190)),x,565,al)
         blit(im,txt('次回予告',40,(190,204,230),ow=0,fn='zen'),520,565,al*.8);blit(im,txt('おすすめ',40,(190,204,230),ow=0,fn='zen'),1400,565,al*.8)
-        for k,l in enumerate(('声　VOICEVOX:白上虎太郎 ／ VOICEVOX:麒ヶ島宗麟 ／ VOICEVOX:満別花丸 ／ VOICEVOX:九州そら','元記事　asia-cars.co.jp「MOTA車買取の評判は？」　金額は2023年の1台の記録です。同じ金額での売却を約束するものではありません','この動画の映像・音声・音楽はAIを使って制作しています')):blit(im,txt(l,31,(226,230,240),ow=5,fn='zen'),W/2,832+k*56,al)
+        for k,l in enumerate(('声　VOICEVOX:白上虎太郎 ／ VOICEVOX:麒ヶ島宗麟 ／ VOICEVOX:満別花丸 ／ VOICEVOX:九州そら','元記事　asia-cars.co.jp「MOTA車買取の評判は？」','金額は2023年の1台の記録です。同じ金額での売却を約束するものではありません','この動画の映像・音声・音楽はAIを使って制作しています')):blit(im,txt(l,31,(226,230,240),ow=5,fn='zen'),W/2,826+k*50,al)
         im*=float(np.clip((t-a)/.3,0,1));return out(im)
     s=get(n) if n!='drive' else None
     if n=='hook':
@@ -344,7 +344,7 @@ def frame(t):
         if k<11:paste(im,s,f'X{k:02d}')
         if k<11 and talk('M',t):
             v=viseme(talk('M',t),t);kk='M_'+v
-            if kk in s.d:b=s.m['patch'][kk];im[b[1]:b[3],b[0]:b[2]]+=s.d[kk]
+            if kk in s.d:bx=s.m['patch'][kk];im[bx[1]:bx[3],bx[0]:bx[2]]+=s.d[kk]
     elif n=='drive':im=drive(t,a)
     else:
         act={}

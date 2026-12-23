@@ -9,7 +9,7 @@ def note(par):
 def main():
     f0,f1,step,tag=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
     d=f'{OUT}/{tag}';os.makedirs(d,exist_ok=True);reset()
-    C=stage(h=('happy',(4,2)),g=('soft',(-20,0)),p=('happy',(-20,4)),m=('soft',(-14,0)),lampE=.3,PP=(3.35,-.35,.36),MP=(.95,.35,0));dawnsky()
+    C=stage(h=('happy',(4,2)),g=('soft',(-20,0)),p=('happy',(-20,4)),m=('soft',(-14,0)),lampE=.3,PP=(3.35,-.35,.36),MP=(.3,-.4,0));dawnsky()
     cam((1.0,-6.6,.75),(.35,.6,1.3),30,5,(0,-.8,.9));rig((.6,-.2,.8),(1,-6.6,0),key=150,kc=(1,.72,.48),rim=230,rc=(1,.6,.4),fill=40,sz=2)
     h=C['H'];note(h.body);P=[Vector(p) for p in((-1.3,.5,0),(-.85,-1.1,0),(-1.05,-4.0,0),(-2.6,-10.5,0))]
     bz=lambda u:(1-u)**3*P[0]+3*u*(1-u)**2*P[1]+3*u*u*(1-u)*P[2]+u**3*P[3];tg=lambda u:(bz(min(1,u+.01))-bz(max(0,u-.01)))
