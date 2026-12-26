@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>N7 試作</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #F7F1EA; color: #2F2320;
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    font-feature-settings: "palt";
+  }
+  .deco { position: absolute; border-radius: 50%; background: #EEDDDD; }
+  .deco.a { width: 760px; height: 760px; right: -300px; top: -220px; }
+  .deco.b { width: 520px; height: 520px; left: -260px; top: 1180px; background: #EFE4D8; }
+
+  /* 常時表示：PR と商品名 */
+  .top { position: absolute; left: 64px; top: 136px; display: flex; align-items: center; gap: 22px; }
+  .pr { background: #2F2320; color: #fff; font-weight: 700; font-size: 48px; line-height: 1;
+        padding: 14px 28px 16px; border-radius: 12px; letter-spacing: .08em; }
+  .pname { font-size: 36px; font-weight: 700; line-height: 1.25; }
+  .pname small { display: block; font-size: 26px; font-weight: 400; color: #6F5E58; }
+  .bar { position: absolute; left: 64px; width: 952px; top: 252px; height: 6px; background: #E3D5CD; border-radius: 3px; }
+  .bar i { display: block; height: 100%; width: 0; background: #A0495E; border-radius: 3px; }
+
+  .cut { position: absolute; left: 0; top: 290px; width: 1080px; height: 1240px; display: none; padding: 0 150px 0 72px; }
+  .cut > * { will-change: transform, opacity; }
+
+  .eyebrow { font-size: 40px; font-weight: 700; color: #A0495E; margin-top: 70px; }
+  .hook { font-size: 96px; font-weight: 700; line-height: 1.22; letter-spacing: -.01em; margin-top: 26px; }
+  .hook.big { font-size: 150px; color: #A0495E; margin-top: 18px; white-space: nowrap; }
+  .hook.big span { background: linear-gradient(transparent 68%, #F0C9CF 68%); padding: 0 8px; }
+  .sub { font-size: 46px; font-weight: 700; margin-top: 64px; line-height: 1.5; }
+  .xmark { position: absolute; right: 96px; top: 60px; width: 210px; height: 210px; }
+
+  .head { display: flex; align-items: center; gap: 24px; margin-top: 44px; }
+  .pill { font-size: 38px; font-weight: 700; color: #fff; background: #A0495E; padding: 10px 30px 12px; border-radius: 999px; }
+  .pill.ok { background: #3E6B57; }
+  .count { font-size: 40px; font-weight: 700; color: #6F5E58; letter-spacing: .06em; }
+  .dots { display: flex; gap: 12px; margin-left: 6px; }
+  .dots b { width: 20px; height: 20px; border-radius: 50%; background: #E3D5CD; }
+  .dots b.on { background: #A0495E; }
+  .bignum { font-size: 250px; font-weight: 700; line-height: 1; color: #A0495E; margin-top: 30px; transform-origin: left bottom; }
+  .cut h2 { font-size: 92px; font-weight: 700; line-height: 1.26; margin-top: 12px; letter-spacing: -.01em; }
+  .cut h2 em { font-style: normal; color: #A0495E; }
+  .card { background: #fff; border-radius: 28px; padding: 30px 38px 34px; margin-top: 40px;
+          box-shadow: 0 10px 30px rgba(80, 50, 40, .10); width: 858px; }
+  .card .lab { font-size: 30px; font-weight: 700; color: #A0495E; letter-spacing: .08em; }
+  .card p { font-size: 46px; font-weight: 700; line-height: 1.42; margin-top: 8px; }
+  .card p small { font-size: 30px; font-weight: 400; color: #6F5E58; display: block; margin-top: 8px; line-height: 1.45; }
+  .card + .card { margin-top: 22px; }
+  sup { font-size: .5em; color: #6F5E58; vertical-align: top; margin-left: 4px; }
+
+  .flow { display: flex; align-items: stretch; gap: 14px; margin-top: 36px; width: 858px; }
+  .step { background: #fff; border-radius: 24px; padding: 24px 26px 28px; flex: 1;
+          box-shadow: 0 10px 30px rgba(80, 50, 40, .10); }
+  .step .when { font-size: 32px; font-weight: 700; color: #A0495E; }
+  .step .yen { font-size: 66px; font-weight: 700; line-height: 1.15; margin-top: 6px; white-space: nowrap; }
+  .step .yen span { font-size: 36px; }
+  .step .more { font-size: 30px; color: #6F5E58; line-height: 1.4; margin-top: 6px; }
+  .arrow { align-self: center; font-size: 56px; color: #A0495E; font-weight: 700; }
+  .after { font-size: 36px; font-weight: 700; margin-top: 20px; color: #2F2320; }
+
+  .ok-ring { width: 230px; height: 230px; margin-top: 40px; }
+  .cta-small { font-size: 46px; font-weight: 700; color: #A0495E; margin-top: 110px; }
+  .cta { font-size: 112px; font-weight: 700; line-height: 1.24; margin-top: 22px; letter-spacing: -.01em; }
+  .down { width: 170px; height: 170px; margin-top: 44px; }
+  .cta-note { font-size: 34px; color: #6F5E58; line-height: 1.5; margin-top: 30px; }
+
+  .note { position: absolute; left: 72px; top: 1100px; width: 858px; font-size: 33px; line-height: 1.5; color: #6F5E58; }
+  #c3 .note { top: 1150px; }
+</style>
+</head>
+<body>
+<div class="deco a"></div>
+<div class="deco b"></div>
+
+<div class="top">
+  <div class="pr">PR</div>
+  <div class="pname">KAMIKA カラークリームシャンプー<small>アフィリエイト広告</small></div>
+</div>
+<div class="bar"><i id="prog"></i></div>
+
+<!-- c1 フック -->
+<section class="cut" id="c1">
+  <div class="eyebrow" data-in="0.02">白髪染めシャンプーを検討中の人へ</div>
+  <h1 class="hook" data-in="0.06">この白髪染め<br>シャンプー、</h1>
+  <h1 class="hook" data-in="0.22">こんな人は</h1>
+  <h1 class="hook big" data-in="0.30"><span>買わないで</span></h1>
+  <svg class="xmark" data-in="0.34" data-fx="scale" viewBox="0 0 210 210">
+    <circle cx="105" cy="105" r="96" fill="#A0495E"/>
+    <path d="M66 66 L144 144 M144 66 L66 144" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  </svg>
+  <p class="sub" data-in="0.55">先に、向かない人を4つ言います</p>
+  <p class="note" data-in="0.10" data-fx="fade">※染める＝塩基性染料・HC染料による毛髪への着色。染まり方・仕上がりには個人差があります</p>
+</section>
+
+<!-- c2 ① -->
+<section class="cut" id="c2">
+  <div class="head" data-in="0"><span class="pill">向かない人</span><span class="count">1 / 4</span>
+    <span class="dots"><b class="on"></b><b></b><b></b><b></b></span></div>
+  <div class="bignum" data-in="0.02" data-fx="scale">1</div>
+  <h2 data-in="0.12">一度で<em>しっかり</em><br>染めたい人</h2>
+  <div class="card" data-in="0.48"><div class="lab">公式の案内</div>
+    <p>3〜5回の連続使用で、<br>徐々に染まるタイプ<sup>※</sup></p></div>
+  <p class="note" data-in="0.48" data-fx="fade">※染める＝塩基性染料・HC染料による毛髪への着色。染まり方・仕上がりには個人差があります</p>
+</section>
+
+<!-- c3 ② -->
+<section class="cut" id="c3">
+  <div class="head" data-in="0"><span class="pill">向かない人</span><span class="count">2 / 4</span>
+    <span class="dots"><b class="on"></b><b class="on"></b><b></b><b></b></span></div>
+  <div class="bignum" data-in="0.02" data-fx="scale">2</div>
+  <h2 data-in="0.10">毎月、美容院で<br>カラーしている人</h2>
+  <div class="card" data-in="0.38"><div class="lab">公式Q&amp;A</div>
+    <p>カラーの前後1〜2週間は<br>使用を控える</p></div>
+  <div class="card" data-in="0.72">
+    <p>使える日が、月の約半分に<sup>＊</sup></p></div>
+  <p class="note" data-in="0.72" data-fx="fade">＊30日ごとにカラーし、当日と前後1週間ずつを空けた場合の試算（公式の案内からの計算）</p>
+</section>
+
+<!-- c4 ③ -->
+<section class="cut" id="c4">
+  <div class="head" data-in="0"><span class="pill">向かない人</span><span class="count">3 / 4</span>
+    <span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span></div>
+  <div class="bignum" data-in="0.02" data-fx="scale">3</div>
+  <h2 data-in="0.12">温泉・ジムで<br>髪を洗う人</h2>
+  <div class="card" data-in="0.46"><div class="lab">公式の注意書き</div>
+    <p>「公衆浴場などでの使用は<br>ご遠慮ください」</p></div>
+</section>
+
+<!-- c5 ④ -->
+<section class="cut" id="c5">
+  <div class="head" data-in="0"><span class="pill">向かない人</span><span class="count">4 / 4</span>
+    <span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></div>
+  <div class="bignum" data-in="0.02" data-fx="scale">4</div>
+  <h2 data-in="0.10">1回だけ<br>試したい人</h2>
+  <div class="flow">
+    <div class="step" data-in="0.36"><div class="when">定期コース 初回</div>
+      <div class="yen">1,680<span>円</span></div><div class="more">＋送料390円</div></div>
+    <div class="arrow" data-in="0.52" data-fx="fade">→</div>
+    <div class="step" data-in="0.56"><div class="when">約20日後 2回目</div>
+      <div class="yen">9,980<span>円</span></div><div class="more">600g×2袋・送料無料</div></div>
+  </div>
+  <p class="after" data-in="0.74">以降は2か月ごとに同じ金額<sup>※</sup></p>
+  <p class="note" data-in="0.36" data-fx="fade">※商品価格は税込・2026年12月22日時点。初めての方限定の定期コース。初回1,680円＋送料390円、2回目以降は600g×2袋 9,980円を2か月ごと（送料無料）</p>
+</section>
+
+<!-- c6 向く人 -->
+<section class="cut" id="c6">
+  <div class="head" data-in="0"><span class="pill ok">向く人</span></div>
+  <svg class="ok-ring" data-in="0.04" data-fx="scale" viewBox="0 0 230 230">
+    <circle cx="115" cy="115" r="92" fill="none" stroke="#3E6B57" stroke-width="24"/>
+  </svg>
+  <h2 data-in="0.14">毎日のシャンプーを<br>替えて、<br>少しずつ<br>なじませたい人<sup>※</sup></h2>
+  <p class="note" data-in="0.14" data-fx="fade">※染める＝塩基性染料・HC染料による毛髪への着色。染まり方・仕上がりには個人差があります</p>
+</section>
+
+<!-- c7 締め -->
+<section class="cut" id="c7">
+  <p class="cta-small" data-in="0.02">当てはまらなかった方へ</p>
+  <h1 class="cta" data-in="0.12">購入は<br>概要欄の<br>リンクから</h1>
+  <svg class="down" id="down" data-in="0.30" data-fx="fade" viewBox="0 0 170 170">
+    <circle cx="85" cy="85" r="80" fill="#A0495E"/>
+    <path d="M85 44 V118 M52 90 L85 124 L118 90" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <p class="cta-note" data-in="0.36">価格と条件は変わることがあります。<br>申込の前に公式ページで確認を。</p>
+  <p class="note" data-in="0.12" data-fx="fade">※商品価格は税込・2026年12月22日時点。初めての方限定の定期コース。初回1,680円＋送料390円、2回目以降は600g×2袋 9,980円を2か月ごと（送料無料）</p>
+</section>
+
+<script>
+  // タイムラインは build.js から渡す: [{id, start, dur}], total
+  let TL = [], TOTAL = 1;
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  window.setup = (tl, total) => { TL = tl; TOTAL = total; };
+  window.render = (t) => {
+    document.getElementById('prog').style.width = (clamp(t / TOTAL, 0, 1) * 100) + '%';
+    for (const c of TL) {
+      const el = document.getElementById(c.id);
+      const local = t - c.start;
+      if (local < 0 || local >= c.dur) { el.style.display = 'none'; continue; }
+      el.style.display = 'block';
+      const last = c === TL[TL.length - 1];
+      const out = last ? 1 : clamp((c.dur - local) / 0.18, 0, 1);
+      el.style.opacity = out;
+      for (const ch of el.querySelectorAll('[data-in]')) {
+        const at = parseFloat(ch.dataset.in) * c.dur;
+        const p = ease(clamp((local - at) / 0.42, 0, 1));
+        const fx = ch.dataset.fx || 'up';
+        ch.style.opacity = p;
+        if (fx === 'up') ch.style.transform = `translateY(${(1 - p) * 46}px)`;
+        else if (fx === 'scale') ch.style.transform = `scale(${0.55 + 0.45 * p})`;
+        else ch.style.transform = 'none';
+      }
+      if (c.id === 'c7') {
+        const d = document.getElementById('down');
+        const p = parseFloat(d.style.opacity || 0);
+        d.style.transform = `translateY(${Math.sin(local * 5.2) * 14 * p}px)`;
+      }
+    }
+  };
+</script>
+</body>
+</html>
