@@ -1,0 +1,10 @@
+{
+  "status": "community-create.co.jp の front.css（2026-12-30確認）から採色",
+  "bg": "#ffffff", "bgGlow": "#ffffff", "text": "#111111", "sub": "#535d59",
+  "accent": "#0f766e", "accent2": "#2fa58f", "spark": "#111111", "line": "#79998a",
+  "chip": "#ffffff", "onAccent": "#ffffff",
+  "blend": "source-over", "bloom": 0, "particleAlpha": 0.95, "beadScale": 1.25, "noise": 0.5,
+  "headWeight": 500, "radius": 5,
+  "font": "Zen Kaku Gothic New", "mono": "JetBrains Mono",
+  "logo": "assets/logo.png", "logoH": 84
+}

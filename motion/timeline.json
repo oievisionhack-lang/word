@@ -1,0 +1,20 @@
+{
+  "fps": 30, "frames": 360, "bpm": 120, "seed": 42,
+  "shutter": 0.5, "subframes": 12,
+  "beats": { "connect": 0, "found": 60, "told": 120, "work": 180, "final": 240, "end": 360 },
+  "copySource": "https://community-create.co.jp/",
+  "copy": {
+    "connect": "情報をつなぎ、",
+    "inputs": ["事業の強み", "顧客の疑問", "業務資料"],
+    "services": [
+      { "no": "01", "name": "SEO対策", "head": "見つかる。", "sub": "検索からの相談を増やす" },
+      { "no": "02", "name": "AIO対策", "head": "伝わる。", "sub": "AI検索の紹介内容を確かめる" },
+      { "no": "03", "name": "AI導入支援", "head": "仕事が進む。", "sub": "日々の仕事を進めやすくする" }
+    ],
+    "query": "金沢 小ロット 金属加工",
+    "facts": ["会社名", "提供内容", "対応エリア"],
+    "flow": [["AI", "返信案を作成"], ["人", "確認してから送信"]],
+    "final": { "landscape": ["AIで、事業の可能性を", "動かす。"], "other": ["AIで、", "事業の可能性を", "動かす。"] },
+    "company": "CommunityCreate合同会社", "place": "石川県金沢市", "url": "community-create.co.jp"
+  }
+}
